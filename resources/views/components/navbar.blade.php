@@ -27,10 +27,10 @@
                     Sistem Informasi
                 </a>
                 <span class="hidden sm:inline text-light-on-primary-container" aria-hidden="true">|</span>
-                <span class="flex items-center gap-xs font-label text-label-sm text-gold-accent" title="Modul admin belum tersedia di tahap frontend publik">
+                <a href="{{ auth()->check() ? route('admin.dashboard') : route('login') }}" class="flex items-center gap-xs font-label text-label-sm text-gold-accent hover:text-dark-on-primary-container transition-colors duration-150">
                     <span class="material-symbols-outlined text-body-md" aria-hidden="true">admin_panel_settings</span>
-                    <span>Portal Admin</span>
-                </span>
+                    <span>{{ auth()->check() ? 'Dashboard Admin' : 'Portal Admin' }}</span>
+                </a>
             </div>
         </div>
     </div>
