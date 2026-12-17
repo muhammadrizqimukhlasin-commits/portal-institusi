@@ -2,10 +2,47 @@
 
 namespace Tests\Feature;
 
+use App\Models\Post;
+use App\Models\User;
+use Database\Seeders\AchievementSeeder;
+use Database\Seeders\FacilitySeeder;
+use Database\Seeders\HeroSlideSeeder;
+use Database\Seeders\PageSeeder;
+use Database\Seeders\PostSeeder;
+use Database\Seeders\SiteLinkSeeder;
+use Database\Seeders\StudyProgramSeeder;
+use Database\Seeders\TestimonialSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class PublicPagesTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $admin = User::factory()->admin()->create([
+            'email' => 'admin@test.local',
+        ]);
+
+        config(['portal.admin.email' => $admin->email]);
+
+        $this->seed([
+            PageSeeder::class,
+            StudyProgramSeeder::class,
+            FacilitySeeder::class,
+            HeroSlideSeeder::class,
+            TestimonialSeeder::class,
+            SiteLinkSeeder::class,
+            PostSeeder::class,
+            AchievementSeeder::class,
+        ]);
+
+        Post::query()->update(['published_at' => now()->subMinute()]);
+    }
+
     public function test_home_page_renders_successfully(): void
     {
         $response = $this->get(route('home'));
@@ -52,5 +89,14 @@ class PublicPagesTest extends TestCase
     public function test_unknown_news_slug_returns_not_found(): void
     {
         $this->get(route('news.show', 'slug-yang-tidak-ada'))->assertNotFound();
+    }
+
+    public function test_draft_posts_are_not_visible_on_public_pages(): void
+    {
+        $post = Post::query()->firstOrFail();
+        $post->update(['status' => 'draf']);
+
+        $this->get(route('news.show', $post->slug))->assertNotFound();
+        $this->get(route('news.index'))->assertDontSee($post->title);
     }
 }

@@ -4,19 +4,19 @@
 
 @section('content')
     <div class="max-w-7xl mx-auto flex flex-col gap-lg">
-        <div class="flex flex-col gap-sm">
-            <nav aria-label="Breadcrumb" class="font-body text-body-sm text-dark-on-surface-variant flex items-center gap-xs">
-                <a href="{{ route('admin.dashboard') }}" class="hover:text-gold-accent transition-colors duration-150">Admin</a>
-                <span aria-hidden="true">/</span>
-                <span aria-current="page">Pengguna</span>
-            </nav>
-            <h1 class="font-headline text-headline-md sm:text-headline-lg text-dark-on-primary-container">
-                Manajemen Pengguna
-            </h1>
-            <p class="font-body text-body-md text-dark-on-surface-variant max-w-3xl text-pretty">
-                Daftar akun yang memiliki akses ke panel pengelola portal.
-            </p>
-        </div>
+        @include('admin.partials.page-header', [
+            'section' => 'Pengguna',
+            'title' => 'Manajemen Pengguna',
+            'description' => 'Kelola akun admin dan editor yang memiliki akses ke panel pengelola portal.',
+            'actionRoute' => route('admin.users.create'),
+            'actionLabel' => 'Tambah Pengguna',
+        ])
+
+        @include('admin.partials.search-bar', [
+            'action' => route('admin.users.index'),
+            'value' => $search,
+            'placeholder' => 'Cari nama, email, atau role...',
+        ])
 
         <section class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md overflow-hidden" aria-labelledby="daftar-pengguna-heading">
             <div class="px-lg py-md border-b border-dark-outline-variant flex flex-col sm:flex-row sm:items-center sm:justify-between gap-sm">
@@ -27,17 +27,20 @@
             @if ($users->isEmpty())
                 <div class="p-2xl text-center flex flex-col items-center gap-sm">
                     <span class="material-symbols-outlined text-4xl text-gold-accent" aria-hidden="true">group_off</span>
-                    <p class="font-body text-body-md text-dark-on-surface-variant">Belum ada pengguna terdaftar.</p>
+                    <p class="font-body text-body-md text-dark-on-surface-variant">
+                        {{ $search !== '' ? 'Tidak ada pengguna yang cocok dengan pencarian.' : 'Belum ada pengguna terdaftar.' }}
+                    </p>
                 </div>
             @else
                 <div class="overflow-x-auto">
-                    <table class="w-full min-w-[640px] text-left">
+                    <table class="w-full min-w-[760px] text-left">
                         <thead class="bg-dark-surface-container-low border-b border-dark-outline-variant">
                             <tr>
                                 <th scope="col" class="px-lg py-sm font-label text-label-md text-dark-on-surface-variant uppercase">Nama</th>
                                 <th scope="col" class="px-lg py-sm font-label text-label-md text-dark-on-surface-variant uppercase">Email</th>
                                 <th scope="col" class="px-lg py-sm font-label text-label-md text-dark-on-surface-variant uppercase">Role</th>
                                 <th scope="col" class="px-lg py-sm font-label text-label-md text-dark-on-surface-variant uppercase">Terdaftar</th>
+                                <th scope="col" class="px-lg py-sm font-label text-label-md text-dark-on-surface-variant uppercase text-right">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-dark-outline-variant">
@@ -64,6 +67,20 @@
                                     </td>
                                     <td class="px-lg py-md font-body text-body-sm text-dark-on-surface-variant tabular-nums whitespace-nowrap">
                                         {{ $user->created_at?->translatedFormat('d M Y') }}
+                                    </td>
+                                    <td class="px-lg py-md">
+                                        <div class="flex items-center justify-end gap-xs">
+                                            <a href="{{ route('admin.users.edit', $user) }}" class="inline-flex items-center gap-xs px-sm py-xs rounded border border-dark-outline-variant font-label text-label-sm text-dark-on-primary-container hover:border-gold-accent hover:text-gold-accent transition-colors duration-150">
+                                                <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>
+                                                <span>Edit</span>
+                                            </a>
+                                            @if (! $user->is(auth()->user()))
+                                                @include('admin.partials.delete-button', [
+                                                    'action' => route('admin.users.destroy', $user),
+                                                    'message' => 'Hapus pengguna "'.$user->name.'"?',
+                                                ])
+                                            @endif
+                                        </div>
                                     </td>
                                 </tr>
                             @endforeach

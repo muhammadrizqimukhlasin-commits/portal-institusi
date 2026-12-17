@@ -20,7 +20,7 @@
         <div class="max-w-7xl mx-auto px-md sm:px-lg grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
             {{-- Artikel Utama --}}
             <article class="lg:col-span-8 bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md overflow-hidden">
-                <img src="{{ asset($post['image']) }}" alt="{{ $post['image_alt'] }}" class="w-full h-56 sm:h-80 lg:h-96 object-cover">
+                <img src="{{ $post['image'] }}" alt="{{ $post['image_alt'] }}" class="w-full h-56 sm:h-80 lg:h-96 object-cover">
 
                 <div class="p-lg sm:p-xl flex flex-col gap-lg">
                     <div class="flex flex-wrap items-center justify-between gap-md">
@@ -73,7 +73,7 @@
                 <div class="flex flex-col gap-md">
                     @foreach ($relatedPosts as $related)
                         <a href="{{ route('news.show', $related['slug']) }}" class="group bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md overflow-hidden hover:border-gold-accent transition-colors duration-150 flex flex-col">
-                            <img src="{{ asset($related['image']) }}" alt="{{ $related['image_alt'] }}" loading="lazy" class="w-full h-36 object-cover">
+                            <img src="{{ $related['image'] }}" alt="{{ $related['image_alt'] }}" loading="lazy" class="w-full h-36 object-cover">
                             <div class="p-md flex flex-col gap-sm">
                                 <div class="flex items-center justify-between gap-sm">
                                     <x-badge :variant="$related['badge_variant'] ?? 'status'">{{ $related['category'] }}</x-badge>

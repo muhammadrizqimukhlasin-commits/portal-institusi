@@ -59,7 +59,7 @@
                     <div class="lg:col-span-5">
                         <div class="rounded-lg overflow-hidden border-2 border-gold-accent/70 shadow-2xl">
                             <img
-                                src="{{ asset($slide['image']) }}"
+                                src="{{ $slide['image'] }}"
                                 alt="{{ $slide['image_alt'] }}"
                                 class="w-full aspect-[4/3] object-cover"
                                 @if (! $loop->first) loading="lazy" @endif
@@ -103,7 +103,7 @@
             <div class="lg:col-span-5">
                 <div class="relative">
                     <div class="absolute -inset-3 border border-gold-accent/40 rounded-lg translate-x-3 translate-y-3" aria-hidden="true"></div>
-                    <img src="{{ asset($leader['image']) }}" alt="{{ $leader['image_alt'] }}" loading="lazy" class="relative w-full aspect-[4/5] object-cover rounded-lg border border-dark-outline-variant">
+                    <img src="{{ $leader['image'] }}" alt="{{ $leader['image_alt'] }}" loading="lazy" class="relative w-full aspect-[4/5] object-cover rounded-lg border border-dark-outline-variant">
                 </div>
             </div>
 

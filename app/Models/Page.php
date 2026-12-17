@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use App\Support\ImageStorage;
 use Database\Factories\PageFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -31,5 +33,15 @@ class Page extends Model
         return [
             'is_published' => 'boolean',
         ];
+    }
+
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query->where('is_published', true);
+    }
+
+    public function getImageUrlAttribute(): ?string
+    {
+        return ImageStorage::url($this->image_path);
     }
 }

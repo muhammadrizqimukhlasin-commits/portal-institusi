@@ -36,4 +36,9 @@ class Achievement extends Model
     {
         return $this->belongsTo(StudyProgram::class);
     }
+
+    public function getBadgeVariantAttribute(): string
+    {
+        return $this->level === 'Internasional' ? 'neutral' : 'status';
+    }
 }

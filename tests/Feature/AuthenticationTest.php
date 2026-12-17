@@ -38,6 +38,23 @@ class AuthenticationTest extends TestCase
         $this->assertAuthenticatedAs($admin);
     }
 
+    public function test_login_email_is_case_insensitive(): void
+    {
+        $admin = User::factory()->admin()->create([
+            'email' => 'Admin@Example.COM',
+        ]);
+
+        $this->assertSame('admin@example.com', $admin->email);
+
+        $response = $this->post(route('login.store'), [
+            'email' => 'ADMIN@EXAMPLE.COM',
+            'password' => 'password',
+        ]);
+
+        $response->assertRedirect(route('admin.dashboard'));
+        $this->assertAuthenticatedAs($admin);
+    }
+
     public function test_editor_can_login(): void
     {
         $editor = User::factory()->editor()->create();

@@ -47,7 +47,7 @@
     <section class="py-section bg-dark-surface-container-lowest border-y border-dark-outline-variant">
         <div class="max-w-7xl mx-auto px-md sm:px-lg grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
             <div class="lg:col-span-5">
-                <img src="{{ asset($leader['image']) }}" alt="{{ $leader['image_alt'] }}" loading="lazy" class="w-full aspect-[4/5] object-cover rounded-lg border border-dark-outline-variant">
+                <img src="{{ $leader['image'] }}" alt="{{ $leader['image_alt'] }}" loading="lazy" class="w-full aspect-[4/5] object-cover rounded-lg border border-dark-outline-variant">
             </div>
             <div class="lg:col-span-7 flex flex-col gap-md">
                 <x-section-heading :label="$leader['label']" :title="$leader['title']" />

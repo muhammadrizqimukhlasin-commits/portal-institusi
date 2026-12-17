@@ -18,12 +18,13 @@
         <div class="lg:col-span-4 flex flex-col gap-sm">
             <h3 class="font-title text-title-md text-gold-accent mb-xs">Sistem Informasi Akademik &amp; Layanan</h3>
             <ul class="grid grid-cols-1 sm:grid-cols-2 gap-sm font-body text-body-md text-light-on-primary-container">
-                <li><a href="{{ route('home') }}#sistem-informasi" class="hover:text-gold-accent transition-colors duration-150">SIMAK Poliban</a></li>
-                <li><a href="{{ route('home') }}#sistem-informasi" class="hover:text-gold-accent transition-colors duration-150">E-Learning Vokasi</a></li>
-                <li><a href="{{ route('home') }}#sistem-informasi" class="hover:text-gold-accent transition-colors duration-150">Perpustakaan Digital</a></li>
-                <li><a href="{{ route('home') }}#sistem-informasi" class="hover:text-gold-accent transition-colors duration-150">SISTER Kemendikbud</a></li>
-                <li><a href="{{ route('home') }}#sistem-informasi" class="hover:text-gold-accent transition-colors duration-150">Tracer Study Alumni</a></li>
-                <li><a href="{{ route('home') }}#sistem-informasi" class="hover:text-gold-accent transition-colors duration-150">Jurnal &amp; LPPM</a></li>
+                @forelse ($siteLinks ?? [] as $link)
+                    <li>
+                        <a href="{{ $link->url }}" class="hover:text-gold-accent transition-colors duration-150">{{ $link->label }}</a>
+                    </li>
+                @empty
+                    <li><a href="{{ route('home') }}#sistem-informasi" class="hover:text-gold-accent transition-colors duration-150">Sistem Informasi</a></li>
+                @endforelse
             </ul>
         </div>
 

@@ -1,9 +1,18 @@
 @php
     $currentUser = auth()->user();
     $adminNav = [
-        ['label' => 'Dashboard', 'url' => route('admin.dashboard'), 'active' => request()->routeIs('admin.dashboard'), 'icon' => 'dashboard'],
-        ['label' => 'Pengguna', 'url' => route('admin.users.index'), 'active' => request()->routeIs('admin.users.*'), 'icon' => 'group'],
+        ['label' => 'Dashboard', 'url' => route('admin.dashboard'), 'active' => request()->routeIs('admin.dashboard'), 'icon' => 'dashboard', 'roles' => ['admin', 'editor']],
+        ['label' => 'Berita & Pengumuman', 'url' => route('admin.posts.index'), 'active' => request()->routeIs('admin.posts.*'), 'icon' => 'newspaper', 'roles' => ['admin', 'editor']],
+        ['label' => 'Halaman', 'url' => route('admin.pages.index'), 'active' => request()->routeIs('admin.pages.*'), 'icon' => 'description', 'roles' => ['admin']],
+        ['label' => 'Program Studi', 'url' => route('admin.study-programs.index'), 'active' => request()->routeIs('admin.study-programs.*'), 'icon' => 'menu_book', 'roles' => ['admin']],
+        ['label' => 'Fasilitas', 'url' => route('admin.facilities.index'), 'active' => request()->routeIs('admin.facilities.*'), 'icon' => 'apartment', 'roles' => ['admin']],
+        ['label' => 'Hero Slider', 'url' => route('admin.hero-slides.index'), 'active' => request()->routeIs('admin.hero-slides.*'), 'icon' => 'slideshow', 'roles' => ['admin']],
+        ['label' => 'Testimoni', 'url' => route('admin.testimonials.index'), 'active' => request()->routeIs('admin.testimonials.*'), 'icon' => 'format_quote', 'roles' => ['admin']],
+        ['label' => 'Tautan', 'url' => route('admin.site-links.index'), 'active' => request()->routeIs('admin.site-links.*'), 'icon' => 'link', 'roles' => ['admin']],
+        ['label' => 'Prestasi', 'url' => route('admin.achievements.index'), 'active' => request()->routeIs('admin.achievements.*'), 'icon' => 'emoji_events', 'roles' => ['admin']],
+        ['label' => 'Pengguna', 'url' => route('admin.users.index'), 'active' => request()->routeIs('admin.users.*'), 'icon' => 'group', 'roles' => ['admin']],
     ];
+    $visibleNav = array_filter($adminNav, fn (array $item): bool => in_array($currentUser->role, $item['roles'], true));
 @endphp
 
 <!DOCTYPE html>
@@ -26,7 +35,7 @@
     <div class="fixed inset-0 z-40 bg-black/60 lg:hidden" x-show="sidebarOpen" x-cloak x-on:click="sidebarOpen = false" aria-hidden="true"></div>
 
     <aside
-        class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full lg:sticky lg:top-0 lg:bottom-auto lg:left-auto lg:z-30 lg:translate-x-0 lg:h-screen transition-transform duration-200 bg-dark-surface-container-lowest border-r border-dark-outline-variant flex flex-col"
+        class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full lg:sticky lg:top-0 lg:bottom-auto lg:left-auto lg:z-30 lg:translate-x-0 lg:h-screen overflow-y-auto transition-transform duration-200 bg-dark-surface-container-lowest border-r border-dark-outline-variant flex flex-col"
         x-bind:class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
         aria-label="Navigasi panel admin"
     >
@@ -55,10 +64,7 @@
         </div>
 
         <nav class="flex-1 px-md py-md flex flex-col gap-xs" aria-label="Menu admin">
-            @foreach ($adminNav as $item)
-                @if ($item['label'] === 'Pengguna' && ! $currentUser->isAdmin())
-                    @continue
-                @endif
+            @foreach ($visibleNav as $item)
                 <a
                     href="{{ $item['url'] }}"
                     @if ($item['active']) aria-current="page" @endif
@@ -102,6 +108,18 @@
         </header>
 
         <main class="flex-1 px-md sm:px-lg py-lg sm:py-xl">
+            @if (session('status'))
+                <div role="status" class="max-w-7xl mx-auto mb-lg rounded border border-success-container/40 bg-success-container/10 px-md py-sm font-body text-body-sm text-success-container">
+                    {{ session('status') }}
+                </div>
+            @endif
+
+            @if (session('error'))
+                <div role="alert" class="max-w-7xl mx-auto mb-lg rounded border border-light-error/40 bg-light-error/10 px-md py-sm font-body text-body-sm text-light-error">
+                    {{ session('error') }}
+                </div>
+            @endif
+
             @yield('content')
         </main>
     </div>

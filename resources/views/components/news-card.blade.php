@@ -3,7 +3,7 @@
 <article class="group h-full bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md overflow-hidden hover:border-gold-accent transition-colors duration-150">
     <a href="{{ route('news.show', $post['slug']) }}" class="flex h-full flex-col">
         <div class="overflow-hidden bg-dark-surface-container-low">
-            <img src="{{ asset($post['image']) }}" alt="{{ $post['image_alt'] }}" loading="lazy" class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-[1.02]">
+            <img src="{{ $post['image'] }}" alt="{{ $post['image_alt'] }}" loading="lazy" class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-[1.02]">
         </div>
         <div class="p-lg flex flex-1 flex-col gap-sm">
             <div class="flex items-center justify-between gap-sm">
