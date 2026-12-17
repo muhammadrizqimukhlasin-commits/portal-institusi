@@ -1,3 +1,17 @@
+{
+    auto_https off
+    frankenphp {
+        php_ini {
+            memory_limit 256M
+            upload_max_filesize 4M
+            post_max_size 5M
+            display_errors Off
+            log_errors On
+            error_log /dev/stderr
+        }
+    }
+}
+
 :{$PORT:80} {
     root * /app/public
     encode zstd gzip

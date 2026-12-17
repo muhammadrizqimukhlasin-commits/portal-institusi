@@ -3,5 +3,7 @@
   "services": {
     "app": { "root": ".", "entrypoint": "Dockerfile.vercel", "runtime": "container" }
   },
+  "regions": ["sin1"],
+  "fluid": true,
   "rewrites": [{ "source": "/(.*)", "destination": { "service": "app" } }]
 }
